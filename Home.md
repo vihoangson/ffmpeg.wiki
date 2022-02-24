@@ -25,14 +25,15 @@ ffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.pngffmpeg -i input.mp4 -
 
 ## Merge VideofileList.txt file './2021-09-22_063000.mp4'
 
-ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4## Gắn subtitle
+ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4
+
+## Gắn subtitle
 
 ffmpeg -i 2021-09-27_103000.mp4 -vf subtitles=2021-09-27_103000.srt 2021-09-27_103000_subtitle.mp4
 
-## Gắn vị trí
+## Gắn vị trí hình cover
 
 ffmpeg -hide_banner -loop 1 -i cover.jpg -i  t30.mp3 -c:v libx264 -preset ultrafast -tune  stillimage -c:a copy -pix_fmt yuv420p  -shortest -vf scale=720:-2 -vf  subtitles=sub.srt:force_style='MarginV=250'  output.mp4
-
 
 ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
 
@@ -40,11 +41,15 @@ ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
 
 ## Gắn Chuyển resolution 720
 
+Dùng để conver file từ video gopro
+
 ffmpeg -i GH013879.MP4 -shortest -vf scale=720:-2 GH013879-out.MP4
 
 
 
 ## Speed up
+
+!! Số càng nhỏ thì càng nhanh
 
 ffmpeg -i GH013879.MP4 -filter:v "setpts=0.05*PTS" output.0.5.mp4
 
@@ -52,8 +57,9 @@ ffmpeg -i GH013879.MP4 -filter:v "setpts=0.05*PTS" output.0.5.mp4
 
 ## Speed down
 
-ffmpeg -i GH013879.MP4 -filter:v "setpts=2*PTS" output.0.5.mp4
+!! Số càng nhỏ thì càng nhanh
 
+ffmpeg -i GH013879.MP4 -filter:v "setpts=2*PTS" output.0.5.mp4
 
 
 ## Xử lý file m3u
@@ -61,30 +67,9 @@ ffmpeg -i GH013879.MP4 -filter:v "setpts=2*PTS" output.0.5.mp4
 ffmpeg -protocol_whitelist https,file,tls,tcp,crypto -i 9.m3u -c copy output.mp4
 
 
-
-
-
-
-
 // ======================================
 
-
-
-# init ban đầu
-
-yum install wget -y
-
-sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl
-
-sudo chmod a+rx /usr/local/bin/youtube-dl
-
-yum -y install epel-release
-
-yum localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-7.noarch.rpm
-
-yum -y install ffmpeg ffmpeg-devel
-
-
+[[Cài đặt download youtube-db]]
 
 
 
