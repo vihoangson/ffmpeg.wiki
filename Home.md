@@ -21,7 +21,19 @@ Dùng lệnh for của command
 
 ## [[Lấy hình trong video]]
 
-ffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.pngffmpeg -i input.mp4 -r 2 outputFile_%02d.png
+	```
+	# convert to img
+	ffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.png 
+
+
+	```
+	# convert to img
+	ffmpeg -i input.mp4 -r 1 output/outputFile_%02d.png
+
+	!!! Lưu ý số -r càng nhỏ thì càng ít hình,
+	-r: [[rate]] 
+
+	``` ffmpeg -r 1 -i input.m2v -r 24 output.avi
 
 ## Merge VideofileList.txt file './2021-09-22_063000.mp4'
 
@@ -29,13 +41,13 @@ ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4
 
 ## Gắn subtitle
 
-ffmpeg -i 2021-09-27_103000.mp4 -vf subtitles=2021-09-27_103000.srt 2021-09-27_103000_subtitle.mp4
+	ffmpeg -i 2021-09-27_103000.mp4 -vf subtitles=2021-09-27_103000.srt 2021-09-27_103000_subtitle.mp4
 
 ## Gắn vị trí hình cover
 
-ffmpeg -hide_banner -loop 1 -i cover.jpg -i  t30.mp3 -c:v libx264 -preset ultrafast -tune  stillimage -c:a copy -pix_fmt yuv420p  -shortest -vf scale=720:-2 -vf  subtitles=sub.srt:force_style='MarginV=250'  output.mp4
+	ffmpeg -hide_banner -loop 1 -i cover.jpg -i  t30.mp3 -c:v libx264 -preset ultrafast -tune  stillimage -c:a copy -pix_fmt yuv420p  -shortest -vf scale=720:-2 -vf  subtitles=sub.srt:force_style='MarginV=250'  output.mp4
 
-ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
+	ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
 
 
 
@@ -72,7 +84,7 @@ ffmpeg -protocol_whitelist https,file,tls,tcp,crypto -i 9.m3u -c copy output.mp4
 ## [[Cài đặt download youtube-db]]
 
 
-# Cut Video by time chayj nền bằng nohup
+# Cut Video by time chạy nền bằng nohup
 
 nohup ffmpeg -i output.mp4 -ss 00:00:22 -to 00:05:02 output/videobest_1.mp4 &
 
