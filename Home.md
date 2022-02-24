@@ -11,15 +11,18 @@ Add image vào file mp4ffmpeg -hide_banner -loop 1 -i cover.jpg -i audio.mp3 -c:
 	
 
 
-## Convert nhiều file cùng lúcfor i in *.ogg; do ffmpeg -i "$i" "${i%.*}.mp3"; done## Lấy hình trong videoffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.pngffmpeg -i input.mp4 -r 2 outputFile_%02d.png## Merge VideofileList.txtfile './2021-09-22_063000.mp4'ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4## Gắn subtitleffmpeg -i 2021-09-27_103000.mp4 -vf subtitles=2021-09-27_103000.srt 2021-09-27_103000_subtitle.mp4## Gắn vị tríffmpeg -hide_banner -loop 1 -i cover.jpg -i  t30.mp3 -c:v libx264 -preset ultrafast -tune  stillimage -c:a copy -pix_fmt yuv420p  -shortest -vf scale=720:-2 -vf  subtitles=sub.srt:force_style='MarginV=250'  output.mp4
+## Convert nhiều file cùng lúc
 
-ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
+for i in *.ogg; do ffmpeg -i "$i" "${i%.*}.mp3"; done## Lấy hình trong videoffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.pngffmpeg -i input.mp4 -r 2 outputFile_%02d.png## Merge VideofileList.txtfile './2021-09-22_063000.mp4'ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4## Gắn subtitleffmpeg -i 2021-09-27_103000.mp4 -vf subtitles=2021-09-27_103000.srt 2021-09-27_103000_subtitle.mp4## Gắn vị tríffmpeg -hide_banner -loop 1 -i cover.jpg -i  t30.mp3 -c:v libx264 -preset ultrafast -tune  stillimage -c:a copy -pix_fmt yuv420p  -shortest -vf scale=720:-2 -vf  subtitles=sub.srt:force_style='MarginV=250'  output.mp4
+
+
+	ffmpeg --i file.mp4 subtitles=sub.srt:force_style='MarginV=250'  output.mp4
 
 
 
 ## Gắn Chuyển resolution 720
 
-ffmpeg -i GH013879.MP4 -shortest -vf scale=720:-2 GH013879-out.MP4
+	ffmpeg -i GH013879.MP4 -shortest -vf scale=720:-2 GH013879-out.MP4
 
 
 
@@ -105,11 +108,11 @@ youtube-dl https://www.youtube.com/watch?v=AyuPegv-rz4 -f 'bestvideo+bestaudio'
 
 nohup youtube-dl https://www.youtube.com/watch?v=ABT7I810oH8 -f 'bestvideo' -o video.mp4 &
 
-nohup youtube-dl https://www.youtube.com/watch?v=ABT7I810oH8 -f 'bestaudio' -o video.m4a &
+	nohup youtube-dl https://www.youtube.com/watch?v=ABT7I810oH8 -f 'bestaudio' -o video.m4a &
 
-nohup youtube-dl https://www.youtube.com/watch?v=H4AN7yCM6BM -f 'bestvideo+bestaudio' &
+	nohup youtube-dl https://www.youtube.com/watch?v=H4AN7yCM6BM -f 'bestvideo+bestaudio' &
 
-nohup youtube-dl https://www.youtube.com/watch?v=TOnOtzsfxDY -f 'bestvideo+bestaudio' &
+	nohup youtube-dl https://www.youtube.com/watch?v=TOnOtzsfxDY -f 'bestvideo+bestaudio' &
 
 
 
