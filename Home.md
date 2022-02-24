@@ -1,3 +1,4 @@
+[[ffmpeg]]
 
 Chương trình thao tác với file [[mediaConvert]] ogg to mp3
 
@@ -16,11 +17,13 @@ Add image vào file mp4
 
 for i in *.ogg; do ffmpeg -i "$i" "${i%.*}.mp3"; done
 
-## Lấy hình trong video
+Dùng lệnh for của command
+
+## [[Lấy hình trong video]]
 
 ffmpeg -i <input> -vf "select=eq(n\,34)" -vframes 1 out.pngffmpeg -i input.mp4 -r 2 outputFile_%02d.png
 
-## Merge VideofileList.txtfile './2021-09-22_063000.mp4'
+## Merge VideofileList.txt file './2021-09-22_063000.mp4'
 
 ffmpeg -f concat -safe 0 -i fileList.txt -c copy mergedVideo.mp4## Gắn subtitle
 
