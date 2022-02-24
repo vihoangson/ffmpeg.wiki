@@ -1,8 +1,9 @@
 
-Chương trình thao tác với file [[mediaConvert]] ogg to mp3ffmpeg -i input.ogg output.mp3Trim mp3ffmpeg -ss 00:17:30 -to 00:23:35 -i input.mp3 2.mp3
+Chương trình thao tác với file [[mediaConvert]] ogg to mp3
 
-* ffmpeg -ss 00:14:44 -to 00:33:45 -i ../mp3/2021-09-26_063000.mp3 output.mp3
+<code>ffmpeg -i input.ogg output.mp3Trim mp3ffmpeg -ss 00:17:30 -to 00:23:35 -i input.mp3 2.mp3</code>
 
+<code>ffmpeg -ss 00:14:44 -to 00:33:45 -i ../mp3/2021-09-26_063000.mp3 output.mp3</code>
 
 
 Add image vào file mp4ffmpeg -hide_banner -loop 1 -i cover.jpg -i audio.mp3 -c:v libx264 -preset ultrafast -tune stillimage -c:a copy -pix_fmt yuv420p -shortest -vf scale=720:-2 out.mkv
