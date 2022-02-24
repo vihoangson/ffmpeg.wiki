@@ -62,69 +62,19 @@ ffmpeg -i GH013879.MP4 -filter:v "setpts=0.05*PTS" output.0.5.mp4
 ffmpeg -i GH013879.MP4 -filter:v "setpts=2*PTS" output.0.5.mp4
 
 
-## Xử lý file m3u
+## Xử lý file [[m3u]]
 
 ffmpeg -protocol_whitelist https,file,tls,tcp,crypto -i 9.m3u -c copy output.mp4
 
 
 // ======================================
 
-[[Cài đặt download youtube-db]]
+## [[Cài đặt download youtube-db]]
 
 
-
-# Cut Video by time
+# Cut Video by time chayj nền bằng nohup
 
 nohup ffmpeg -i output.mp4 -ss 00:00:22 -to 00:05:02 output/videobest_1.mp4 &
 
-nohup ffmpeg -i output.mp4 -ss 00:05:35 -to 00:09:15 output/videobest_2.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 00:16:44 -to 00:24:39 output/videobest_3.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 00:25:07 -to 00:37:17 output/videobest_4.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 00:42:25 -to 00:50:17 output/videobest_5.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 01:11:58 -to 01:37:14 output/videobest_6.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 01:38:53 -to 01:48:26 output/videobest_7.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 02:07:54 -to 02:09:57 output/videobest_8.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 02:12:37 -to 02:16:07 output/videobest_9.mp4 &
-
-nohup ffmpeg -i output.mp4 -ss 02:16:15 -to 02:23:30 output/videobest_10.mp4 &
-
-
-
-
-
-
-
-
-
-## download and merge
-
-
-
-youtube-dl https://www.youtube.com/watch?v=AyuPegv-rz4 -f 'bestvideo+bestaudio'
-
-nohup youtube-dl https://www.youtube.com/watch?v=ABT7I810oH8 -f 'bestvideo' -o video.mp4 &
-
-nohup youtube-dl https://www.youtube.com/watch?v=ABT7I810oH8 -f 'bestaudio' -o video.m4a &
-
-nohup youtube-dl https://www.youtube.com/watch?v=H4AN7yCM6BM -f 'bestvideo+bestaudio' &
-
-nohup youtube-dl https://www.youtube.com/watch?v=TOnOtzsfxDY -f 'bestvideo+bestaudio' &
-
-
-
-
-
-nohup ffmpeg -i video.mp4 -i audio.m4a -c copy output.mp4 &
-
-
-
-// ======================================
 
 
